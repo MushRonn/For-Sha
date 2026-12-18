@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f5f0e8;
+  --color-ivory-deep: #efe7da;
+  --color-charcoal: #1f1b16;
+  --color-navy: #0b1a2b;
+  --color-navy-soft: #15263d;
+  --color-brown: #5a4633;
+  --color-rose: #b88a8a;
+  --color-rose-soft: #d9b8b8;
+  --color-paper: #faf6ee;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-hand: "Dancing Script", cursive;
+
+  --radius-card: 0.25rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+::selection {
+  background: var(--color-rose-soft);
+  color: var(--color-charcoal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brown);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* paper texture */
+.paper {
+  background-image: radial-gradient(
+      rgba(90, 70, 51, 0.04) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(90, 70, 51, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px, 40px 40px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* letter handwritten feel */
+.letter-body p {
+  margin-bottom: 1.25em;
+  line-height: 1.9;
+}
+.letter-body p:last-child {
+  margin-bottom: 0;
+}
