@@ -14,7 +14,7 @@ const links = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-ivory/80 backdrop-blur-sm border-b border-brown/10">
+    <header className="fixed top-0 inset-x-0 z-40 bg-ivory/90 border-b border-brown-soft/40">
       <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="#welcome" className="font-serif text-xl text-charcoal">
           Somewhere in my memories
@@ -29,21 +29,22 @@ export function Navbar() {
           ))}
         </ul>
         <button
-          className="md:hidden text-charcoal"
+          className="md:hidden text-charcoal p-2"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
       {open && (
-        <ul className="md:hidden px-6 pb-4 space-y-3 text-sm bg-ivory/95">
+        <ul className="md:hidden px-6 pb-4 space-y-3 text-sm border-t border-brown-soft/40 bg-ivory">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block text-charcoal/80"
+                className="block text-charcoal/80 py-1.5 hover:text-charcoal"
               >
                 {l.label}
               </a>

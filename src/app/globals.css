@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #f5f0e8;
-  --color-ivory-deep: #efe7da;
-  --color-charcoal: #1f1b16;
-  --color-navy: #0b1a2b;
-  --color-navy-soft: #15263d;
-  --color-brown: #5a4633;
-  --color-rose: #b88a8a;
-  --color-rose-soft: #d9b8b8;
-  --color-paper: #faf6ee;
+  --color-ivory: #f7f3ea;
+  --color-ivory-deep: #efe4d4;
+  --color-charcoal: #26231d;
+  --color-charcoal-soft: #5c5448;
+  --color-brown: #7a634f;
+  --color-brown-soft: #9c8572;
+  --color-rose: #a87d7d;
+  --color-rose-soft: #d8c7c7;
+  --color-paper: #faf7ee;
+  --color-paper-deep: #f1ebe0;
+  --color-ink: #3d362b;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-hand: "Dancing Script", cursive;
 
-  --radius-card: 0.25rem;
+  --radius-sm: 0.2rem;
+  --radius-md: 0.35rem;
 }
 
 :root {
@@ -64,22 +67,91 @@ body {
   }
 }
 
-/* paper texture */
+/* subtle paper texture */
 .paper {
   background-image: radial-gradient(
-      rgba(90, 70, 51, 0.04) 1px,
+      rgba(122, 99, 79, 0.035) 1px,
       transparent 1px
     ),
-    radial-gradient(rgba(90, 70, 51, 0.03) 1px, transparent 1px);
-  background-size: 28px 28px, 40px 40px;
-  background-position: 0 0, 14px 14px;
+    radial-gradient(rgba(122, 99, 79, 0.025) 1px, transparent 1px);
+  background-size: 30px 30px, 42px 42px;
+  background-position: 0 0, 16px 16px;
 }
 
-/* letter handwritten feel */
+/* delicate hairline separator */
+.separator {
+  height: 1px;
+  background: var(--color-brown-soft);
+  opacity: 0.35;
+  border: none;
+}
+
+/* letter body readability */
 .letter-body p {
-  margin-bottom: 1.25em;
-  line-height: 1.9;
+  margin-bottom: 1.35em;
+  line-height: 1.85;
 }
 .letter-body p:last-child {
   margin-bottom: 0;
+}
+
+/* section heading shell */
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-charcoal-soft);
+  margin-bottom: 0.5rem;
+}
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .section-heading {
+    font-size: 3.125rem;
+  }
+}
+
+/* skip link */
+.skip-link {
+  position: absolute;
+  top: -10000px;
+  left: 0;
+  background: var(--color-brown);
+  color: var(--color-ivory);
+  padding: 0.5rem 1rem;
+  z-index: 50;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+  left: 1rem;
+}
+
+/* gallery masonry - natural proportions, no cropping */
+.gallery-columns {
+  column-count: 2;
+  column-gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .gallery-columns {
+    column-count: 3;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery-columns {
+    column-count: 4;
+  }
+}
+.gallery-item {
+  break-inside: avoid-column;
+  margin-bottom: 1.5rem;
 }

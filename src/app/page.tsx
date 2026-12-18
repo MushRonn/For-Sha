@@ -5,9 +5,10 @@ import {
   getPublishedNotes,
   getLetter,
 } from "@/lib/data";
+import { SECTIONS } from "@/lib/content";
 import { Navbar } from "@/components/public/Navbar";
 import { Welcome } from "@/components/public/Welcome";
-import { MemoryCards } from "@/components/public/MemoryCards";
+import { Memories } from "@/components/public/Memories";
 import { Timeline } from "@/components/public/Timeline";
 import { Gallery } from "@/components/public/Gallery";
 import { Notes } from "@/components/public/Notes";
@@ -47,65 +48,48 @@ export default async function Home() {
 
   return (
     <>
+      <a href="#welcome" className="skip-link">
+        Skip to content
+      </a>
       <Navbar />
       <main className="pt-16">
         <Welcome />
         <section id="memories" className="py-24 px-6 max-w-6xl mx-auto">
-          <header className="mb-12 max-w-2xl">
-            <p className="text-xs tracking-widest uppercase text-rose mb-2">
-              Little things
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-charcoal">
-              Little things I remember
-            </h2>
+          <header className="mb-16 max-w-2xl">
+            <p className="section-eyebrow">{SECTIONS.memories.eyebrow}</p>
+            <h2 className="section-heading">{SECTIONS.memories.heading}</h2>
           </header>
-          <MemoryCards memories={memories} />
+          <Memories memories={memories} />
         </section>
         <SectionDivider />
         <section id="timeline" className="py-24 px-6 max-w-6xl mx-auto">
-          <header className="mb-12 max-w-2xl">
-            <p className="text-xs tracking-widest uppercase text-rose mb-2">
-              Our timeline
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-charcoal">
-              Our timeline
-            </h2>
+          <header className="mb-16 max-w-2xl">
+            <p className="section-eyebrow">{SECTIONS.timeline.eyebrow}</p>
+            <h2 className="section-heading">{SECTIONS.timeline.heading}</h2>
           </header>
           <Timeline entries={timeline} />
         </section>
         <SectionDivider />
         <section id="gallery" className="py-24 px-6 max-w-6xl mx-auto">
-          <header className="mb-12 max-w-2xl">
-            <p className="text-xs tracking-widest uppercase text-rose mb-2">
-              Memory gallery
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-charcoal">
-              Memory gallery
-            </h2>
+          <header className="mb-16 max-w-2xl">
+            <p className="section-eyebrow">{SECTIONS.gallery.eyebrow}</p>
+            <h2 className="section-heading">{SECTIONS.gallery.heading}</h2>
           </header>
           <Gallery items={gallery} />
         </section>
         <SectionDivider />
         <section id="notes" className="py-24 px-6 max-w-6xl mx-auto">
-          <header className="mb-12 max-w-2xl">
-            <p className="text-xs tracking-widest uppercase text-rose mb-2">
-              Things I never said
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-charcoal">
-              Things I never said
-            </h2>
+          <header className="mb-16 max-w-2xl">
+            <p className="section-eyebrow">{SECTIONS.notes.eyebrow}</p>
+            <h2 className="section-heading">{SECTIONS.notes.heading}</h2>
           </header>
           <Notes notes={notes} />
         </section>
         <SectionDivider />
-        <section id="letter" className="py-24 px-6 max-w-6xl mx-auto">
-          <header className="mb-12 max-w-2xl mx-auto text-center">
-            <p className="text-xs tracking-widest uppercase text-rose mb-2">
-              The letter
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-charcoal">
-              The letter
-            </h2>
+        <section id="letter" className="py-24 px-6 max-w-3xl mx-auto">
+          <header className="mb-16 max-w-2xl mx-auto text-center">
+            <p className="section-eyebrow">{SECTIONS.letter.eyebrow}</p>
+            <h2 className="section-heading">{SECTIONS.letter.heading}</h2>
           </header>
           <Letter letter={letter} />
         </section>

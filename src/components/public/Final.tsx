@@ -1,14 +1,12 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { SECTIONS } from "@/lib/content";
 
 export function Final() {
   const reduce = useReducedMotion();
   return (
-    <section
-      id="final"
-      className="min-h-[60vh] flex flex-col items-center justify-center px-6 text-center paper"
-    >
+    <section id="final" className="min-h-[60vh] flex flex-col items-center justify-center px-6 paper">
       <motion.div
         initial={{ opacity: 0, y: reduce ? 0 : 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -17,11 +15,10 @@ export function Final() {
         className="max-w-xl"
       >
         <p className="font-serif text-3xl sm:text-4xl font-light leading-relaxed text-charcoal">
-          Some people become part of our story, even when they aren&apos;t part
-          of our everyday lives anymore.
+          {SECTIONS.final.lineOne}
         </p>
         <p className="mt-6 font-serif text-xl text-brown">
-          Thank you for being part of mine.
+          {SECTIONS.final.lineTwo}
         </p>
       </motion.div>
     </section>

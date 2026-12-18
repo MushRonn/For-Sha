@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { WELCOME } from "@/lib/content";
 
 export function Welcome() {
   const reduce = useReducedMotion();
@@ -18,17 +18,14 @@ export function Welcome() {
         transition={{ duration: dur, ease: "easeOut" }}
         className="text-center max-w-2xl"
       >
-        <p className="font-serif text-sm tracking-[0.3em] uppercase text-brown/70 mb-8">
-          A quiet letter
+        <p className="font-serif text-sm tracking-[0.22em] uppercase text-brown mb-8">
+          {WELCOME.eyebrow}
         </p>
         <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-light leading-tight text-charcoal">
-          Some memories
-          <br />
-          never really leave.
+          {WELCOME.heading}
         </h1>
-        <p className="mt-8 text-charcoal/70 leading-relaxed max-w-md mx-auto">
-          A small collection of moments, gratitude, and things I never quite
-          found the words to say.
+        <p className="mt-8 text-charcoal-soft leading-relaxed max-w-md mx-auto">
+          {WELCOME.subheading}
         </p>
       </motion.div>
 
@@ -36,16 +33,20 @@ export function Welcome() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: dur, delay: reduce ? 0 : 0.6 }}
-        className="mt-16"
+        className="mt-16 flex flex-col items-center gap-2"
       >
         <a
           href="#memories"
-          className="group inline-flex flex-col items-center gap-3 text-brown hover:text-charcoal transition-colors"
+          className="inline-flex items-center gap-2 text-brown hover:text-charcoal transition-colors"
         >
-          <span className="text-sm tracking-widest uppercase">Open the memories</span>
-          <span className="w-px h-10 bg-brown/40 group-hover:bg-charcoal transition-colors" />
-          <ArrowDown className="w-4 h-4 animate-bounce" />
+          {WELCOME.cta}
+          <span className="w-4 h-4 rotate-45 text-brown/60 group-hover:text-charcoal transition-transform group-hover:translate-y-1">
+            ⟶
+          </span>
         </a>
+        <p className="text-[10px] uppercase tracking-widest text-charcoal-soft">
+          {WELCOME.ctaHint}
+        </p>
       </motion.div>
     </section>
   );
