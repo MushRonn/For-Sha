@@ -1,5 +1,6 @@
 import { isSupabaseConfigured } from "@/lib/utils";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { SAMPLE_GALLERY } from "@/lib/sample-data";
 import type {
   Memory,
   TimelineEntry,
@@ -54,7 +55,7 @@ export async function getPublishedGallery(): Promise<GalleryItem[]> {
       .order("sort_order", { ascending: true });
     if (error) throw error;
     return (data ?? []) as GalleryItem[];
-  }, []);
+  }, SAMPLE_GALLERY);
 }
 
 export async function getPublishedNotes(): Promise<PersonalNote[]> {
