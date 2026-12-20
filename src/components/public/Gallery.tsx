@@ -69,28 +69,38 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
     );
   }
 
+  const dur = reduce ? 0 : 0.5;
+
   return (
     <>
       <div className="gallery-columns">
         {items.map((g, i) => (
-          <div key={g.id} className="gallery-item">
+          <div key={g.id} className="gallery-item overflow-hidden">
             <motion.button
               type="button"
               onClick={(e) => {
                 triggerRef.current = e.currentTarget as HTMLElement;
                 open(i);
               }}
-              whileInView={{ opacity: 1 }}
+              whileHover={reduce ? {} : { scale: 1.03 }}
+              whileTap={reduce ? {} : { scale: 0.97 }}
+              initial={{ opacity: 0, y: reduce ? 0 : 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : i * 0.03 }}
+              transition={{
+                duration: dur,
+                delay: reduce ? 0 : i * 0.04,
+                ease: "easeOut",
+              }}
               className="w-full"
+              aria-label={g.caption ? `Open ${g.caption}` : "Open photograph"}
             >
               <Image
                 src={g.image_url}
                 alt={g.caption ?? ""}
                 width={400}
                 height={300}
-                className="w-full h-auto block"
+                className="w-full h-auto block transition-all duration-300 ease-out hover:brightness-[1.06] hover:contrast-[1.06]"
                 sizes="(max-width: 768px) 100vw, 33vw"
                 loading="lazy"
                 decoding="async"
@@ -106,26 +116,32 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-charcoal/85 flex items-center justify-center p-4 md:p-6"
+            transition={{ duration: reduce ? 0 : 0.25 }}
+            className="fixed inset-0 z-50 bg-charcoal/90 flex items-center justify-center p-4 md:p-6"
             onClick={close}
           >
-            <button
+            <motion.button
               onClick={(e) => {
                 e.stopPropagation();
                 go(-1);
               }}
-              aria-label="Previous"
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-ivory/80 hover:text-ivory transition-colors hidden md:flex"
+              aria-label="Previous photograph"
+              whileHover={reduce ? {} : { scale: 1.05 }}
+              whileTap={reduce ? {} : { scale: 0.95 }}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-ivory/70 hover:text-ivory transition-all duration-200 hidden md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown/40"
             >
               <ChevronLeft className="w-8 h-8" />
-            </button>
+            </motion.button>
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
+              initial={{ opacity: 0, scale: reduce ? 1 : 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 0.25 }}
-              className="relative max-w-4xl max-h-[85vh] w-full"
+              exit={{ opacity: 0, scale: 1.03 }}
+              transition={{
+                duration: reduce ? 0 : 0.35,
+                ease: "easeOut",
+              }}
+              className="relative max-w-4xl max-h-[88vh] w-full"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative w-full">
@@ -134,34 +150,43 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                   alt={current.caption ?? ""}
                   width={1200}
                   height={800}
-                  className="max-h-[85vh] w-auto mx-auto object-contain block"
+                  className="max-h-[88vh] w-auto mx-auto object-contain block"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               {current.caption && (
-                <p className="text-center text-ivory/80 mt-5 text-sm italic">
+                <motion.p
+                  initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.3, delay: reduce ? 0 : 0.1 }}
+                  className="text-center text-ivory/70 mt-6 text-sm italic font-serif"
+                >
                   {current.caption}
-                </p>
+                </motion.p>
               )}
             </motion.div>
-            <button
+            <motion.button
               onClick={(e) => {
                 e.stopPropagation();
                 go(1);
               }}
-              aria-label="Next"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-ivory/80 hover:text-ivory transition-colors hidden md:flex"
+              aria-label="Next photograph"
+              whileHover={reduce ? {} : { scale: 1.05 }}
+              whileTap={reduce ? {} : { scale: 0.95 }}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-ivory/70 hover:text-ivory transition-all duration-200 hidden md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown/40"
             >
               <ChevronRight className="w-8 h-8" />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               onClick={close}
               aria-label="Close gallery"
-              className="absolute top-4 right-4 text-ivory/80 hover:text-ivory transition-colors"
+              whileHover={reduce ? {} : { scale: 1.05 }}
+              whileTap={reduce ? {} : { scale: 0.95 }}
+              className="absolute top-4 right-4 text-ivory/60 hover:text-ivory transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown/40"
             >
               <X className="w-6 h-6" />
-            </button>
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
