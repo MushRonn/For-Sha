@@ -183,3 +183,12 @@ body {
   break-inside: avoid-column;
   margin-bottom: 1.5rem;
 }
+
+/* hide scrollbar while keeping scrolling functional */
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
