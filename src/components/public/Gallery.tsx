@@ -88,6 +88,8 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
               <Image
                 src={g.image_url}
                 alt={g.caption ?? ""}
+                width={400}
+                height={300}
                 className="w-full h-auto block"
                 sizes="(max-width: 768px) 100vw, 33vw"
                 loading="lazy"
@@ -130,6 +132,8 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                 <Image
                   src={current.image_url}
                   alt={current.caption ?? ""}
+                  width={1200}
+                  height={800}
                   className="max-h-[85vh] w-auto mx-auto object-contain block"
                   loading="lazy"
                   decoding="async"
