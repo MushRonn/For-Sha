@@ -1,13 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { PersonalNote } from "@/types/database";
 import { formatDate } from "@/lib/utils";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 export function Notes({ notes }: { notes: PersonalNote[] }) {
   const reduce = useReducedMotion();
   const [openId, setOpenId] = useState<string | null>(null);
+  const hasLock = useRef(false);
+
+  useEffect(() => {
+    const isOpen = openId !== null;
+    if (isOpen && !hasLock.current) {
+      lockScroll();
+      hasLock.current = true;
+    } else if (!isOpen && hasLock.current) {
+      unlockScroll();
+      hasLock.current = false;
+    }
+  }, [openId]);
 
   if (notes.length === 0) {
     return (
@@ -50,16 +63,23 @@ export function Notes({ notes }: { notes: PersonalNote[] }) {
             </div>
             <AnimatePresence initial={false}>
               {isOpen ? (
-                <motion.p
+                <motion.div
                   key="content"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   transition={{ duration: reduce ? 0 : 0.3 }}
-                  className="mt-4 text-charcoal/90 leading-relaxed whitespace-pre-line font-serif text-sm sm:text-base"
+                  className="mt-4 max-h-[85vh] overflow-y-auto no-scrollbar"
                 >
-                  {n.content}
-                </motion.p>
+                  <motion.p
+                    initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: reduce ? 0 : 0.3 }}
+                    className="text-charcoal/90 leading-relaxed whitespace-pre-line font-serif text-sm sm:text-base"
+                  >
+                    {n.content}
+                  </motion.p>
+                </motion.div>
               ) : null}
             </AnimatePresence>
           </motion.div>
