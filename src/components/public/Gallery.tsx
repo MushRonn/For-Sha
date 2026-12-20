@@ -117,7 +117,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.25 }}
-            className="fixed inset-0 z-50 bg-charcoal/90 flex items-center justify-center p-4 md:p-6"
+            className="fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-4 md:p-6"
             onClick={close}
           >
             <motion.button
@@ -128,7 +128,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
               aria-label="Previous photograph"
               whileHover={reduce ? {} : { scale: 1.05 }}
               whileTap={reduce ? {} : { scale: 0.95 }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-ivory/70 hover:text-ivory transition-all duration-200 hidden md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown/40"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#e8e2d6]/90 hover:text-[#f7f3ea] transition-all duration-200 hidden md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8a894]"
             >
               <ChevronLeft className="w-8 h-8" />
             </motion.button>
@@ -160,7 +160,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                   initial={{ opacity: 0, y: reduce ? 0 : 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: reduce ? 0 : 0.3, delay: reduce ? 0 : 0.1 }}
-                  className="text-center text-ivory/70 mt-6 text-sm italic font-serif"
+                  className="text-center text-[#e8e2d6]/80 mt-6 text-sm italic font-serif"
                 >
                   {current.caption}
                 </motion.p>
@@ -174,7 +174,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
               aria-label="Next photograph"
               whileHover={reduce ? {} : { scale: 1.05 }}
               whileTap={reduce ? {} : { scale: 0.95 }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-ivory/70 hover:text-ivory transition-all duration-200 hidden md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown/40"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#e8e2d6]/90 hover:text-[#f7f3ea] transition-all duration-200 hidden md:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8a894]"
             >
               <ChevronRight className="w-8 h-8" />
             </motion.button>
@@ -183,7 +183,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
               aria-label="Close gallery"
               whileHover={reduce ? {} : { scale: 1.05 }}
               whileTap={reduce ? {} : { scale: 0.95 }}
-              className="absolute top-4 right-4 text-ivory/60 hover:text-ivory transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown/40"
+              className="absolute top-4 right-4 text-[#e8e2d6]/80 hover:text-[#f7f3ea] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8a894]"
             >
               <X className="w-6 h-6" />
             </motion.button>

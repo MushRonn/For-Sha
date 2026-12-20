@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Dancing_Script } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -45,7 +46,9 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${inter.variable} ${dancing.variable}`}
     >
-      <body className="bg-ivory text-charcoal antialiased">{children}</body>
+      <body className="bg-ivory text-charcoal antialiased">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

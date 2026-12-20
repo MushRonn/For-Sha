@@ -25,6 +25,34 @@
   color-scheme: light;
 }
 
+[data-theme="dark"] {
+  --color-ivory: #12100e;
+  --color-ivory-deep: #1c1a16;
+  --color-charcoal: #e8e2d6;
+  --color-charcoal-soft: #a09688;
+  --color-brown: #b8a894;
+  --color-brown-soft: #6e5e4e;
+  --color-rose: #c9a0a0;
+  --color-rose-soft: #5c4646;
+  --color-paper: #1a1814;
+  --color-paper-deep: #141210;
+  --color-ink: #b8aea0;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] ::selection {
+  background: var(--color-rose-soft);
+  color: var(--color-charcoal);
+}
+
+[data-theme="dark"] .paper {
+  background-image: radial-gradient(
+      rgba(184, 174, 160, 0.025) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(184, 174, 160, 0.015) 1px, transparent 1px);
+}
+
 html {
   scroll-behavior: smooth;
 }
