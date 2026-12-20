@@ -55,6 +55,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  scrollbar-width: none; /* Firefox: hide main page scrollbar, keep scrolling */
+  -ms-overflow-style: none; /* Internet Explorer/Edge */
+}
+html::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge: hide main page scrollbar, keep scrolling */
 }
 
 body {

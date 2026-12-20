@@ -5,11 +5,13 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { GalleryItem } from "@/types/database";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 export function Gallery({ items }: { items: GalleryItem[] }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const hasLock = useRef(false);
 
   const current = index !== null ? items[index] : null;
 
@@ -45,17 +47,22 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
         go(1);
       }
     };
-    if (current) {
+    if (current && !hasLock.current) {
+      lockScroll();
+      hasLock.current = true;
       document.addEventListener("keydown", onKey);
-      document.body.style.overflow = "hidden";
       requestAnimationFrame(() => {
         const closeBtn = document.querySelector('[aria-label="Close gallery"]') as HTMLElement | null;
         closeBtn?.focus?.();
       });
     }
+
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      if (hasLock.current) {
+        unlockScroll();
+        hasLock.current = false;
+      }
       triggerRef.current?.focus?.();
       triggerRef.current = null;
     };

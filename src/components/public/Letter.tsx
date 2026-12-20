@@ -1,13 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { Letter } from "@/types/database";
 import { LETTER } from "@/lib/content";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 export function Letter({ letter }: { letter: Letter | null }) {
   const reduce = useReducedMotion();
   const [opened, setOpened] = useState(false);
+  const hasLock = useRef(false);
   const content = letter?.content ?? LETTER.fallback;
   const paragraphs = content.split(/\n\s*\n/).filter(Boolean);
 
@@ -17,13 +19,19 @@ export function Letter({ letter }: { letter: Letter | null }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && opened) setOpened(false);
     };
-    if (opened) {
+
+    if (opened && !hasLock.current) {
+      lockScroll();
+      hasLock.current = true;
       document.addEventListener("keydown", onKey);
-      document.body.style.overflow = "hidden";
     }
+
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      if (hasLock.current) {
+        unlockScroll();
+        hasLock.current = false;
+      }
     };
   }, [opened]);
 

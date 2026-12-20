@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { X } from "lucide-react";
 import type { TimelineEntry } from "@/types/database";
 import { formatDate } from "@/lib/utils";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 export function Timeline({ entries }: { entries: TimelineEntry[] }) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<TimelineEntry | null>(null);
+  const hasLock = useRef(false);
 
   const close = useCallback(() => setActive(null), []);
 
@@ -17,13 +19,19 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
-    if (active) {
+
+    if (active && !hasLock.current) {
+      lockScroll();
+      hasLock.current = true;
       document.addEventListener("keydown", onKey);
-      document.body.style.overflow = "hidden";
     }
+
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      if (hasLock.current) {
+        unlockScroll();
+        hasLock.current = false;
+      }
     };
   }, [active, close]);
 
