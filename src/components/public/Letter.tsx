@@ -58,7 +58,7 @@ export function Letter({ letter }: { letter: Letter | null }) {
             initial={{ opacity: 0, y: reduce ? 0 : 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduce ? 0 : 0.7, ease: "easeOut" }}
-            className="bg-paper border border-brown/20 rounded-sm p-8 sm:p-12"
+            className="bg-paper border border-brown/20 rounded-sm p-8 sm:p-12 max-h-[85vh] overflow-y-auto"
           >
             <div className="letter-body font-serif text-xl sm:text-2xl text-charcoal/90">
               {paragraphs.map((p, i) => (

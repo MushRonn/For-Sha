@@ -17,12 +17,17 @@ export function ThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
+  // Always render "light" on the initial server/client render to avoid
+  // hydration mismatches. The stored/system theme is synced after mount.
+  const [theme, setThemeState] = useState<Theme>("light");
+
+  useEffect(() => {
     const stored = localStorage.getItem("theme") as Theme | null;
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return stored ?? (prefersDark ? "dark" : "light");
-  });
+    const initial = stored ?? (prefersDark ? "dark" : "light");
+    setThemeState(initial);
+    document.documentElement.setAttribute("data-theme", initial);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
