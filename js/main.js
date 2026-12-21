@@ -59,5 +59,6 @@ btn.onclick=e=>{e.stopPropagation();if(!ok)return;if(a.paused)a.play().catch(fai
 seek.oninput=()=>{if(Number.isFinite(a.duration))a.currentTime=Number(seek.value)};
 p.querySelectorAll(".skip-button").forEach(control=>control.onclick=()=>{if(Number.isFinite(a.duration))a.currentTime=Math.max(0,Math.min(a.duration,a.currentTime+Number(control.dataset.seek)))});
 loopBtn.onclick=()=>{a.loop=!a.loop;sync()};muteBtn.onclick=()=>{a.muted=!a.muted;sync()};
+if(matchMedia("(hover: none), (pointer: coarse)").matches){let collapseTimer;const expandBriefly=()=>{clearTimeout(collapseTimer);p.classList.add("expanded");collapseTimer=setTimeout(()=>p.classList.remove("expanded"),4000)};p.addEventListener("click",e=>{if(e.target.closest("button,input")){expandBriefly();return}if(p.classList.contains("expanded")){clearTimeout(collapseTimer);p.classList.remove("expanded")}else expandBriefly()});p.addEventListener("input",expandBriefly);p.addEventListener("focusin",expandBriefly);document.addEventListener("pointerdown",e=>{if(!p.contains(e.target)){clearTimeout(collapseTimer);p.classList.remove("expanded")}})}
 let first=true;addEventListener("pointerdown",e=>{if(first&&ok&&!p.contains(e.target)){first=false;a.play().catch(()=>{})}},{once:false});
 })();
