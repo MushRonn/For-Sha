@@ -8,7 +8,8 @@ const bg=(node,c)=>{const v=c.video&&$("video",node);if(v){v.src=c.video;v.hidde
 $(".for").textContent="for "+S.herName;$(".sub").textContent=S.heroSubtitle;bg($("#hero"),S.hero);
 // letter
 $(".hand").textContent=S.letter.heading;$(".letter-body").innerHTML=S.letter.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("");
-$(".mini").insertBefore(img(S.letter.photo,"Letter photograph"),null);
+const mini=$(".mini"),photo=img(S.letter.photo,"Letter photograph"),currentPhoto=$("img",mini);
+if(currentPhoto)currentPhoto.replaceWith(photo);else mini.append(photo);
 // timeline
 S.timeline.forEach(t=>{const it=el("article","tl-item reveal"),f=el("figure","polaroid");f.append(img(t.photo,t.title));
  it.append(f,el("span","date",esc(t.date)),el("h3","",esc(t.title)),el("p","",esc(t.text)));$("#tl").append(it)});
