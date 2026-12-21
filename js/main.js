@@ -1,0 +1,45 @@
+(()=>{const S=window.SITE,$=(s,r=document)=>r.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ph=l=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='800' height='600' fill='#ecc9d3'/><path d='M0 0L800 600M800 0L0 600' stroke='#d9a3b3' stroke-width='2'/><text x='400' y='290' text-anchor='middle' font-family='Georgia' font-size='30' fill='#7d2342'>PLACEHOLDER</text><text x='400' y='335' text-anchor='middle' font-family='Georgia' font-size='20' fill='#7d2342'>${esc(l)}</text></svg>`);
+const img=(src,alt)=>{const i=new Image();i.alt=alt||"";i.loading="lazy";i.onerror=()=>{i.onerror=null;i.src=ph("replace: "+src.split("/").pop())};i.src=src;return i};
+const bg=(node,c)=>{const v=c.video&&$("video",node);if(v){v.src=c.video;v.hidden=false;v.play().catch(()=>{})}
+ if(c.image){const t=new Image();t.onload=()=>node.style.backgroundImage=`url("${c.image}")`;t.src=c.image}};
+// hero
+$(".for").textContent="for "+S.herName;$(".sub").textContent=S.heroSubtitle;bg($("#hero"),S.hero);
+// letter
+$(".hand").textContent=S.letter.heading;$(".letter-body").innerHTML=S.letter.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("");
+$(".mini").insertBefore(img(S.letter.photo,"Letter photograph"),null);
+// timeline
+S.timeline.forEach(t=>{const it=el("article","tl-item reveal"),f=el("figure","polaroid");f.append(img(t.photo,t.title));
+ it.append(f,el("span","date",esc(t.date)),el("h3","",esc(t.title)),el("p","",esc(t.text)));$("#tl").append(it)});
+// gallery + lightbox
+const lb=$("#lb"),lbi=$("img",lb),cap=$("figcaption",lb);let cur=0;
+const show=i=>{cur=(i+S.gallery.length)%S.gallery.length;const g=S.gallery[cur];lbi.onerror=()=>{lbi.onerror=null;lbi.src=ph("replace: "+g.src.split("/").pop())};lbi.src=g.src;cap.textContent=g.caption||""};
+S.gallery.forEach((g,i)=>{const b=el("button",(g.size||"sm")+" reveal");b.type="button";b.setAttribute("aria-label","Open photo "+(i+1));b.append(img(g.src,g.caption));b.onclick=()=>{show(i);lb.hidden=false;document.body.style.overflow="hidden"};$("#grid").append(b)});
+const close=()=>{lb.hidden=true;document.body.style.overflow=""};
+$(".lb-x").onclick=close;$(".lb-p").onclick=()=>show(cur-1);$(".lb-n").onclick=()=>show(cur+1);lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+// quote, cinematic, final
+$("blockquote").textContent=S.quote.text;$(".by").textContent=S.quote.by;
+$(".cine h2").textContent=S.cinematic.title;$(".cine p").textContent=S.cinematic.text;
+const cn=$("#cine");cn.prepend(el("video"));bg(cn,S.cinematic);
+const fn=$("#final");fn.prepend(el("video"));bg(fn,S.final);
+$(".final h2").textContent=S.final.text;$(".sign").textContent="Always yours, "+S.yourName;$(".foot").setAttribute("aria-hidden","true");
+// stats (auto from start date, local time)
+const [y,m,d]=S.startDate.split("-").map(Number),start=new Date(y,m-1,d),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const days=Math.max(0,Math.round((today-start)/864e5));let yrs=today.getFullYear()-y;if(today<new Date(today.getFullYear(),m-1,d))yrs--;yrs=Math.max(0,yrs);
+S.stats.forEach(s=>{const v=s.value==="days"?days.toLocaleString("en-US"):s.value==="years"?yrs:s.value;$("#stats").append(el("div","stat reveal",`<b>${esc(v)}</b><span>${esc(s.label)}</span>`))});
+// floating petals / hearts
+const drift=(box,n,ch)=>{for(let i=0;i<n;i++){const s=el("span","",ch);s.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*10}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;box.append(s)}};
+drift($("#petals"),14,"❀");drift($("#hearts"),12,"♥");
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+// music (starts only after a user gesture; handles missing file)
+const p=$("#player"),a=$("#aud"),btn=$("button",p),M=S.music;let ok=true;
+$("b",p).textContent=M.title;$("small",p).textContent=M.artist;if(M.art)$(".disc").style.backgroundImage=`url("${M.art}")`;a.src=M.file;
+a.onerror=()=>{ok=false;$("small",p).textContent="add audio file to assets/audio";btn.disabled=true;btn.style.opacity=.5};
+const sync=()=>{p.classList.toggle("playing",!a.paused);btn.textContent=a.paused?"▶":"❚❚";if(ok)$("small",p).textContent=a.paused?"tap to play ♪":"now playing ♪"};
+a.onplay=a.onpause=sync;btn.onclick=e=>{e.stopPropagation();if(!ok)return;a.paused?a.play().catch(()=>{}):a.pause()};
+let first=true;addEventListener("pointerdown",e=>{if(first&&ok&&!p.contains(e.target)){first=false;a.play().catch(()=>{})}},{once:false});
+})();
