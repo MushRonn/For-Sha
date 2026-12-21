@@ -470,7 +470,7 @@ h1,h2{text-wrap:balance}
 .player{
   position:fixed;
   left:50%;
-  bottom:max(18px,env(safe-area-inset-bottom));
+  top:max(18px,env(safe-area-inset-top));
   z-index:40;
   isolation:isolate;
   transform:translateX(-50%);
@@ -549,7 +549,7 @@ h1,h2{text-wrap:balance}
 @media(max-width:480px){
   .stats{grid-template-columns:1fr}
   .stat{padding:1.8rem 1.2rem}
-  .player{bottom:max(12px,env(safe-area-inset-bottom));gap:12px;padding:15px 14px 12px;border-radius:28px}
+  .player{top:max(12px,env(safe-area-inset-top));gap:12px;padding:15px 14px 12px;border-radius:28px}
   .player:before{inset:-4px;border-radius:32px}
   .player:after{border-radius:0 0 28px 28px}
   .player-top{gap:10px}
