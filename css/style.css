@@ -213,6 +213,7 @@ h1,h2{text-wrap:balance}
   position:relative
 }
 .polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.polaroid video{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:4px;background:#2f3a3d}
 .mini{position:absolute;right:1rem;top:6rem;width:260px;padding:5px 5px 14px;transform:rotate(3deg)}
 
 .tl{position:relative;margin-top:clamp(3rem,6vw,4.5rem);padding:1rem 0;max-width:1150px;margin-left:auto;margin-right:auto}

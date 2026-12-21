@@ -13,9 +13,9 @@ window.SITE = {
     ]
   },
   timeline: [
-    { date: "Month Year", title: "When we first met", text: "Describe the moment in your own words.", photo: "assets/images/timeline/01-first-met.jpg" },
-    { date: "Month Year", title: "Our first conversation", text: "What did you talk about?", photo: "assets/images/timeline/02-first-conversation.jpg" },
-    { date: "Month Year", title: "Our first date", text: "Where did you go, and what do you remember?", photo: "assets/images/timeline/03-first-date.jpg" },
+    { date: "Month Year", title: "When we first met", text: "Describe the moment in your own words.", photo: "assets/images/timeline/friend.jpg" },
+    { date: "Month Year", title: "Our first conversation", text: "What did you talk about?", photo: "assets/images/timeline/ligaw.jpg" },
+    { date: "Month Year", title: "Our first date", text: "Where did you go, and what do you remember?", video: "assets/images/timeline/date.mp4" },
     { date: "Month Year", title: "Our first photograph", text: "The picture that started the collection.", photo: "assets/images/timeline/04-first-photo.jpg" },
     { date: "Month Year", title: "Our first anniversary", text: "How you celebrated.", photo: "assets/images/timeline/05-first-anniversary.jpg" },
     { date: "Month Year", title: "Our favorite trip", text: "Where you went and what made it special.", photo: "assets/images/timeline/06-favorite-trip.jpg" },

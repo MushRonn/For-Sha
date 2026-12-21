@@ -11,7 +11,8 @@ $(".hand").textContent=S.letter.heading;$(".letter-body").innerHTML=S.letter.par
 const mini=$(".mini"),photo=img(S.letter.photo,"Letter photograph"),currentPhoto=$("img",mini);
 if(currentPhoto)currentPhoto.replaceWith(photo);else mini.append(photo);
 // timeline
-S.timeline.forEach(t=>{const it=el("article","tl-item reveal"),f=el("figure","polaroid");f.append(img(t.photo,t.title));
+const timelineMedia=t=>{const src=t.video||(t.photo&&/\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(t.photo)?t.photo:"");if(!src)return img(t.photo,t.title);const v=document.createElement("video");v.src=src;v.controls=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-label",`${t.title} video`);if(t.poster)v.poster=t.poster;return v};
+S.timeline.forEach(t=>{const it=el("article","tl-item reveal"),f=el("figure","polaroid");f.append(timelineMedia(t));
  it.append(f,el("span","date",esc(t.date)),el("h3","",esc(t.title)),el("p","",esc(t.text)));$("#tl").append(it)});
 // gallery + lightbox
 const lb=$("#lb"),lbi=$("img",lb),cap=$("figcaption",lb);let cur=0;
