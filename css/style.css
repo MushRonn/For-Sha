@@ -555,7 +555,7 @@ h1,h2{text-wrap:balance}
   .player{left:12px;right:12px;bottom:12px;max-width:none;justify-content:space-between}
   .meta{max-width:none;flex:1}
 }
-@media(orientation:landscape) and (max-height:600px){
+@media(orientation:landscape) and (min-aspect-ratio:16/9){
   .cine{min-height:max(92svh,56.25vw);background-position:center center}
 }
 @media(prefers-reduced-motion:reduce){
