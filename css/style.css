@@ -538,11 +538,12 @@ h1,h2{text-wrap:balance}
   .meta{max-width:120px}
   .hero{min-height:560px}
   .cine{
+    height:min(125vw,78svh);
     min-height:0;
-    padding:56.25vw 1.25rem 2rem;
+    padding:0 1.25rem 2rem;
     background-color:#1683a0;
-    background-size:100% auto;
-    background-position:center top;
+    background-size:cover;
+    background-position:center center;
     background-repeat:no-repeat
   }
   .final h2{max-width:20ch}
