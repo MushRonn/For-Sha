@@ -41,5 +41,5 @@ window.SITE = {
     { value: "∞",    label: "reasons I choose you" }
   ],
   final: { image: "assets/images/final/final-background.jpg", video: "", text: "And every day since, I still choose you." },
-  music: { file: "assets/audio/our-song.mp3", title: "Kasama Kita", artist: "Toneejay", art: "" }
+  music: { file: "assets/audio/our-song.mp3", title: "Kasama Kita", artist: "Toneejay", art: "assets/images/music/album-art.png" }
 };
