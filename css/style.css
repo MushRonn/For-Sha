@@ -537,7 +537,7 @@ h1,h2{text-wrap:balance}
   .tl-item:before,.tl-item:nth-child(even):before{left:5px;right:auto}
   .meta{max-width:120px}
   .hero{min-height:560px}
-  .cine{padding-bottom:4rem;background-position:center 40%}
+  .cine{padding-bottom:4rem;background-position:78% center}
   .final h2{max-width:20ch}
   .lb{padding:3.5rem 1rem}
   .lb button{width:42px;height:42px;font-size:1.4rem}
