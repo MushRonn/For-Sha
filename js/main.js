@@ -47,11 +47,16 @@ drift($("#petals"),14,"❀");drift($("#hearts"),12,"♥");
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
-// music (starts only after a user gesture; handles missing file)
-const p=$("#player"),a=$("#aud"),btn=$("button",p),M=S.music;let ok=true;
-$("b",p).textContent=M.title;$("small",p).textContent=M.artist;if(M.art)$(".disc").style.backgroundImage=`url("${M.art}")`;a.src=M.file;
-a.onerror=()=>{ok=false;$("small",p).textContent="add audio file to assets/audio";btn.disabled=true;btn.style.opacity=.5};
-const sync=()=>{p.classList.toggle("playing",!a.paused);btn.textContent=a.paused?"▶":"❚❚";if(ok)$("small",p).textContent=a.paused?"tap to play ♪":"now playing ♪"};
-a.onplay=a.onpause=sync;btn.onclick=e=>{e.stopPropagation();if(!ok)return;if(a.paused){a.play().catch(()=>{ok=false;$("small",p).textContent="add audio file to assets/audio";btn.disabled=true;btn.style.opacity=.5});}else{a.pause()}};
+// music player
+const p=$("#player"),a=$("#aud"),btn=$(".play-toggle",p),seek=$(".seek",p),current=$(".current",p),duration=$(".duration",p),M=S.music;let ok=true;
+$("b",p).textContent=M.title;$("small",p).textContent=M.artist;if(M.art)$(".disc",p).style.backgroundImage=`url("${M.art}")`;a.src=M.file;
+const formatTime=value=>{if(!Number.isFinite(value)||value<0)return"0:00";const seconds=Math.floor(value);return`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}`};
+const updateProgress=()=>{current.textContent=formatTime(a.currentTime);if(Number.isFinite(a.duration)){seek.max=String(a.duration);seek.value=String(a.currentTime);duration.textContent=formatTime(a.duration);seek.style.setProperty("--progress",`${a.currentTime/a.duration*100}%`)}else{seek.value="0";duration.textContent="0:00";seek.style.setProperty("--progress","0%")}};
+const sync=()=>{const playing=!a.paused;p.classList.toggle("playing",playing);btn.textContent=playing?"Ⅱ":"▶";btn.setAttribute("aria-label",playing?"Pause music":"Play music");btn.setAttribute("aria-pressed",String(playing));updateProgress()};
+const fail=()=>{ok=false;$("small",p).textContent="Audio unavailable";btn.disabled=true;seek.disabled=true;p.querySelectorAll(".skip-button").forEach(control=>control.disabled=true)};
+a.onerror=fail;a.onplay=a.onpause=sync;a.ontimeupdate=updateProgress;a.ondurationchange=a.onloadedmetadata=updateProgress;
+btn.onclick=e=>{e.stopPropagation();if(!ok)return;if(a.paused)a.play().catch(fail);else a.pause()};
+seek.oninput=()=>{if(Number.isFinite(a.duration))a.currentTime=Number(seek.value)};
+p.querySelectorAll(".skip-button").forEach(control=>control.onclick=()=>{if(Number.isFinite(a.duration))a.currentTime=Math.max(0,Math.min(a.duration,a.currentTime+Number(control.dataset.seek)))});
 let first=true;addEventListener("pointerdown",e=>{if(first&&ok&&!p.contains(e.target)){first=false;a.play().catch(()=>{})}},{once:false});
 })();
