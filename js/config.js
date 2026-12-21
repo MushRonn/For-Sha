@@ -1,6 +1,6 @@
 /* ===== EDIT EVERYTHING HERE. Image paths are relative to index.html. ===== */
 window.SITE = {
-  herName: "[HER NAME]", yourName: "[YOUR NAME]",
+  herName: "Ayesha", yourName: "Ron J",
   startDate: "2022-08-01",            // YYYY-MM-DD: days & years calculate from this
   heroSubtitle: "Every moment, every memory, every reason I choose you.",
   hero: { image: "assets/images/hero/hero-background.jpg", video: "" }, // video e.g. "assets/images/hero/hero.mp4"
