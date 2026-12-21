@@ -1,6 +1,6 @@
 (()=>{const S=window.SITE,$=(s,r=document)=>r.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ph=l=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='800' height='600' fill='#ecc9d3'/><path d='M0 0L800 600M800 0L0 600' stroke='#d9a3b3' stroke-width='2'/><text x='400' y='290' text-anchor='middle' font-family='Georgia' font-size='30' fill='#7d2342'>PLACEHOLDER</text><text x='400' y='335' text-anchor='middle' font-family='Georgia' font-size='20' fill='#7d2342'>${esc(l)}</text></svg>`);
+const ph=l=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='800' height='600' fill='#F1E5E0'/><path d='M0 0L800 600M800 0L0 600' stroke='#D9C7B8' stroke-width='2'/><text x='400' y='290' text-anchor='middle' font-family='Georgia' font-size='30' fill='#632D3F'>PLACEHOLDER</text><text x='400' y='335' text-anchor='middle' font-family='Georgia' font-size='20' fill='#632D3F'>${esc(l)}</text></svg>`);
 const img=(src,alt)=>{const i=new Image();i.alt=alt||"";i.loading="lazy";i.onerror=()=>{i.onerror=null;i.src=ph("replace: "+src.split("/").pop())};i.src=src;return i};
 const bg=(node,c)=>{const v=c.video&&$("video",node);if(v){v.src=c.video;v.hidden=false;v.play().catch(()=>{})}
  if(c.image){const t=new Image();t.onload=()=>node.style.backgroundImage=`url("${c.image}")`;t.src=c.image}};
@@ -40,6 +40,6 @@ const p=$("#player"),a=$("#aud"),btn=$("button",p),M=S.music;let ok=true;
 $("b",p).textContent=M.title;$("small",p).textContent=M.artist;if(M.art)$(".disc").style.backgroundImage=`url("${M.art}")`;a.src=M.file;
 a.onerror=()=>{ok=false;$("small",p).textContent="add audio file to assets/audio";btn.disabled=true;btn.style.opacity=.5};
 const sync=()=>{p.classList.toggle("playing",!a.paused);btn.textContent=a.paused?"▶":"❚❚";if(ok)$("small",p).textContent=a.paused?"tap to play ♪":"now playing ♪"};
-a.onplay=a.onpause=sync;btn.onclick=e=>{e.stopPropagation();if(!ok)return;a.paused?a.play().catch(()=>{}):a.pause()};
+a.onplay=a.onpause=sync;btn.onclick=e=>{e.stopPropagation();if(!ok)return;if(a.paused){a.play().catch(()=>{ok=false;$("small",p).textContent="add audio file to assets/audio";btn.disabled=true;btn.style.opacity=.5});}else{a.pause()}};
 let first=true;addEventListener("pointerdown",e=>{if(first&&ok&&!p.contains(e.target)){first=false;a.play().catch(()=>{})}},{once:false});
 })();
