@@ -23,8 +23,29 @@ window.SITE = {
   ],
   // size: "big" (2x2), "wide" (2x1), "tall" (1x2), "sm" (1x1)
   gallery: [
-    ...Array.from({ length: 12 }, (_, i) => ({ src: `assets/images/gallery/pic${i + 1}.jpg`, size: i % 6 === 0 ? "wide" : "sm", caption: "" })),
-    ...Array.from({ length: 11 }, (_, i) => ({ src: `assets/images/gallery/vid${i + 1}.mp4`, size: i % 5 === 2 ? "wide" : "sm", caption: "" }))
+    { src: "assets/images/gallery/pic1.jpg", size: "wide", caption: "" },
+    { src: "assets/images/gallery/pic2.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic3.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic4.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic5.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic6.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic7.jpg", size: "wide", caption: "" },
+    { src: "assets/images/gallery/pic8.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic9.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic10.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic11.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic12.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid1.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid2.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid3.mp4", size: "wide", caption: "" },
+    { src: "assets/images/gallery/vid4.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid5.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid6.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid7.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid8.mp4", size: "wide", caption: "" },
+    { src: "assets/images/gallery/vid9.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid10.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid11.mp4", size: "sm", caption: "" }
   ],
   quote: { text: "You are my favorite hello and my hardest goodbye.", by: "— Something I mean every day" },
   cinematic: { image: "assets/images/cinematic/cinematic-memory.jpg", video: "",
@@ -35,7 +56,7 @@ window.SITE = {
     { value: "years", label: "years & counting" },      // "years" = automatic
     { value: "∞",    label: "reasons I choose you" }
   ],
-  statsNote: "You might be wondering why it says only two years. You said your familiarity with me had gone back to zero.",
+  statsNote: "You might be wondering why it says only two years. You said your familiarity with me had gone back to zero, and I understand that:)",
   final: { image: "assets/images/final/final.jpg", video: "", text: "And every day since, I still choose you." },
   music: { file: "assets/audio/audio.mp3", title: "Kasama Kita", artist: "Toneejay", art: "assets/images/music/kasama-kita.jpg" }
 };
