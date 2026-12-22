@@ -23,13 +23,8 @@ window.SITE = {
   ],
   // size: "big" (2x2), "wide" (2x1), "tall" (1x2), "sm" (1x1)
   gallery: [
-    { src: "assets/images/gallery/gallery-01.jpg", size: "big",  caption: "Caption (optional)" },
-    { src: "assets/images/gallery/gallery-02.jpg", size: "tall", caption: "" },
-    { src: "assets/images/gallery/gallery-03.jpg", size: "sm",   caption: "" },
-    { src: "assets/images/gallery/gallery-04.jpg", size: "wide", caption: "" },
-    { src: "assets/images/gallery/gallery-05.jpg", size: "sm",   caption: "" },
-    { src: "assets/images/gallery/gallery-06.jpg", size: "sm",   caption: "" },
-    { src: "assets/images/gallery/gallery-07.jpg", size: "wide", caption: "" }
+    ...Array.from({ length: 12 }, (_, i) => ({ src: `assets/images/gallery/pic${i + 1}.jpg`, size: i % 6 === 0 ? "wide" : "sm", caption: "" })),
+    ...Array.from({ length: 11 }, (_, i) => ({ src: `assets/images/gallery/vid${i + 1}.mp4`, size: i % 5 === 2 ? "wide" : "sm", caption: "" }))
   ],
   quote: { text: "You are my favorite hello and my hardest goodbye.", by: "— Something I mean every day" },
   cinematic: { image: "assets/images/cinematic/cinematic-memory.jpg", video: "",

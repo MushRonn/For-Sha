@@ -304,9 +304,9 @@ h1,h2{text-wrap:balance}
   background:var(--cream-50);
   transition:transform .45s var(--ease),box-shadow .45s var(--ease)
 }
-.grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .7s var(--ease)}
+.grid img,.grid video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .7s var(--ease)}
 .grid button:hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(169,97,123,.55)}
-.grid button:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.grid button:hover img,.grid button:hover video{transform:scale(1.05);filter:saturate(1.05)}
 .big{grid-column:span 2;grid-row:span 2}
 .wide{grid-column:span 2}
 .tall{grid-row:span 2}
