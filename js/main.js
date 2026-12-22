@@ -39,10 +39,9 @@ const fn=$("#final");fn.prepend(el("video"));bg(fn,S.final);
 $(".final h2").textContent=S.final.text;$(".sign").textContent="Yours truly, "+S.yourName;$(".christmas").textContent="Merry Christmas";$(".foot").setAttribute("aria-hidden","true");
 // The Christmas message is opened as a native, accessible video dialog.
 const christmasDialog=$("#christmas-video-dialog"),christmasVideo=$("#christmas-reach-out");
-let resumeMusicAfterVideo=false;
-$("#christmas-video-open").addEventListener("click",()=>{resumeMusicAfterVideo=!a.paused;if(resumeMusicAfterVideo)a.pause();christmasDialog.showModal();christmasVideo.play().catch(()=>{})});
+$("#christmas-video-open").addEventListener("click",()=>{christmasDialog.showModal();christmasVideo.play().catch(()=>{})});
 $("#christmas-video-close").addEventListener("click",()=>christmasDialog.close());
-const stopChristmasVideo=()=>{christmasVideo.pause();christmasVideo.currentTime=0;if(resumeMusicAfterVideo){resumeMusicAfterVideo=false;a.play().catch(()=>{})}};
+const stopChristmasVideo=()=>{christmasVideo.pause();christmasVideo.currentTime=0};
 christmasDialog.addEventListener("close",stopChristmasVideo);christmasDialog.addEventListener("cancel",stopChristmasVideo);
 christmasDialog.addEventListener("click",e=>{if(e.target===christmasDialog)christmasDialog.close()});// stats (auto from start date, local time)
 const [y,m,d]=S.startDate.split("-").map(Number),start=new Date(y,m-1,d),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
