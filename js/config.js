@@ -13,9 +13,9 @@ window.SITE = {
     ]
   },
   timeline: [
-    { date: "Month Year", title: "When we first met", text: "Describe the moment in your own words.", photo: "assets/images/timeline/friend.jpg" },
-    { date: "Month Year", title: "Our first conversation", text: "What did you talk about?", photo: "assets/images/timeline/pet.jpg" },
-    { date: "Month Year", title: "Our first date", text: "Where did you go, and what do you remember?", video: "assets/images/timeline/date.mp4" },
+    { date: "08 - 15 - 22", title: "Bestfriend moments?", text: "Remember this? HAHAHAHA sorry. Pero lam ko malungkot ka dyan at that time kaya ko sinend yan, masaya akong naging kaibigan mo ko:)", photo: "assets/images/timeline/friend.jpg" },
+    { date: "Month Year", title: "I MISS THIS!", text: "Nilalaro natin to non tapos ako nagpapabebe lang AHAHAHAHHA sorry, kung mas pabebe pa ko sayo non.", photo: "assets/images/timeline/pet.jpg" },
+    { date: "07 - 08 - 22", title: "Remember this?", text: "Ang sabi ko gagawan ko to ng voice over na sinasabi yung \"Ma'am yes ma'am\" kaso di ko ginawa, Im sorry.", video: "assets/images/timeline/date.mp4" },
     { date: "Month Year", title: "Our first photograph", text: "The picture that started the collection.", photo: "assets/images/timeline/ml.jpg" },
     { date: "Month Year", title: "Our first anniversary", text: "How you celebrated.", photo: "assets/images/timeline/roblox.mp4" },
     { date: "Month Year", title: "Our favorite trip", text: "Where you went and what made it special.", photo: "assets/images/timeline/Ily.jpg" },
