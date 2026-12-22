@@ -41,6 +41,7 @@ $(".final h2").textContent=S.final.text;$(".sign").textContent="Always yours, "+
 const [y,m,d]=S.startDate.split("-").map(Number),start=new Date(y,m-1,d),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const days=Math.max(0,Math.round((today-start)/864e5));let yrs=today.getFullYear()-y;if(today<new Date(today.getFullYear(),m-1,d))yrs--;yrs=Math.max(0,yrs);
 S.stats.forEach(s=>{const v=s.value==="days"?days.toLocaleString("en-US"):s.value==="years"?yrs:s.value;$("#stats").append(el("div","stat reveal",`<b>${esc(v)}</b><span>${esc(s.label)}</span>`))});
+$("#stats-note").textContent=S.statsNote||"";
 // floating petals / hearts
 const drift=(box,n,ch)=>{for(let i=0;i<n;i++){const s=el("span","",ch);s.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*10}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;box.append(s)}};
 drift($("#petals"),14,"❀");drift($("#hearts"),12,"♥");

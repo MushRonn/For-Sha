@@ -313,6 +313,7 @@ h1,h2{text-wrap:balance}
 .grid button:hover img,.grid button:hover video{transform:scale(1.05);filter:saturate(1.05)}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(2rem,4vw,3rem);max-width:1150px;margin-left:auto;margin-right:auto}
+.numbers-note{max-width:62ch;margin:clamp(1.8rem,4vw,3rem) auto 0;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.65;color:var(--plum-800)}
 .stat{
   position:relative;
   overflow:hidden;
