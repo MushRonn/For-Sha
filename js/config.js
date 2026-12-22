@@ -6,7 +6,7 @@ window.SITE = {
   hero: { image: "assets/images/hero/hero-background.jpg", video: "" }, // video e.g. "assets/images/hero/hero.mp4"
   letter: {
     heading: "To my favorite person,",
-    photo: "assets/images/letter/letter-photo.jpg",
+    photo: "assets/images/letter/sha.jpg",
     paragraphs: [
       "Write your letter here. Each line of text in this list becomes its own paragraph.",
       "Tell her what you remember, what you're grateful for, and what you still want to do together."
@@ -14,12 +14,12 @@ window.SITE = {
   },
   timeline: [
     { date: "Month Year", title: "When we first met", text: "Describe the moment in your own words.", photo: "assets/images/timeline/friend.jpg" },
-    { date: "Month Year", title: "Our first conversation", text: "What did you talk about?", photo: "assets/images/timeline/ligaw.jpg" },
+    { date: "Month Year", title: "Our first conversation", text: "What did you talk about?", photo: "assets/images/timeline/pet.jpg" },
     { date: "Month Year", title: "Our first date", text: "Where did you go, and what do you remember?", video: "assets/images/timeline/date.mp4" },
-    { date: "Month Year", title: "Our first photograph", text: "The picture that started the collection.", photo: "assets/images/timeline/04-first-photo.jpg" },
-    { date: "Month Year", title: "Our first anniversary", text: "How you celebrated.", photo: "assets/images/timeline/05-first-anniversary.jpg" },
-    { date: "Month Year", title: "Our favorite trip", text: "Where you went and what made it special.", photo: "assets/images/timeline/06-favorite-trip.jpg" },
-    { date: "Month Year", title: "An unforgettable moment", text: "The one you both still talk about.", photo: "assets/images/timeline/07-unforgettable.jpg" }
+    { date: "Month Year", title: "Our first photograph", text: "The picture that started the collection.", photo: "assets/images/timeline/ml.jpg" },
+    { date: "Month Year", title: "Our first anniversary", text: "How you celebrated.", photo: "assets/images/timeline/roblox.mp4" },
+    { date: "Month Year", title: "Our favorite trip", text: "Where you went and what made it special.", photo: "assets/images/timeline/Ily.jpg" },
+    { date: "Month Year", title: "An unforgettable moment", text: "The one you both still talk about.", photo: "assets/images/timeline/unforgettable.jpg" }
   ],
   // size: "big" (2x2), "wide" (2x1), "tall" (1x2), "sm" (1x1)
   gallery: [
@@ -41,5 +41,5 @@ window.SITE = {
     { value: "∞",    label: "reasons I choose you" }
   ],
   final: { image: "assets/images/final/final-background.jpg", video: "", text: "And every day since, I still choose you." },
-  music: { file: "assets/audio/our-song.mp3", title: "Kasama Kita", artist: "Toneejay", art: "assets/images/music/kasama-kita.jpg" }
+  music: { file: "assets/audio/audio.mp3", title: "Kasama Kita", artist: "Toneejay", art: "assets/images/music/kasama-kita.jpg" }
 };
