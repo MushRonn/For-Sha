@@ -9,7 +9,7 @@ window.SITE = {
     photo: "assets/images/letter/sha.jpg",
     paragraphs: [
       "Hello, Sha. Merry Christmas!",
-      "Alam kong baka hindi magandang idea ang mag-reach out, at pasensya na kung may maaalala kang masakit. Hindi ko na talaga napigilang bumati. Sorry sa mga nagawa ko—alam kong may mga bagay kang mas gustong kalimutan. Hindi mo kailangang mag-reply; gusto ko lang mag-sorry at batiin ka ng Merry Christmas."
+      "I know reaching out may not be the best idea, and I’m sorry if it brings back painful memories. I just couldn’t stop myself from saying hello. I’m sorry for the things I’ve done, and I know there are things you’d rather forget. You don’t have to reply—I just wanted to apologize and wish you a Merry Christmas."
     ]
   },
   timeline: [
