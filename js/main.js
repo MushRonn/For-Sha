@@ -37,34 +37,14 @@ $(".cine h2").textContent=S.cinematic.title;$(".cine p").textContent=S.cinematic
 const cn=$("#cine");cn.prepend(el("video"));bg(cn,S.cinematic);
 const fn=$("#final");fn.prepend(el("video"));bg(fn,S.final);
 $(".final h2").textContent=S.final.text;$(".sign").textContent="Yours truly, "+S.yourName;$(".christmas").textContent="Merry Christmas";$(".foot").setAttribute("aria-hidden","true");
-// A lightweight browser adaptation of the supplied Christmas tree concept.
-const treeDialog=$("#tree-dialog"),treeCanvas=$("#tree-canvas");
-if(treeDialog&&treeCanvas){
-  const treeCtx=treeCanvas.getContext("2d"),treeOpen=$("#tree-open"),treeClose=$("#tree-close"),treePause=$("#tree-pause"),reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
-  let seed=251225;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-  const glyphs=["·","+","*","x","✦","/","\\","|"],particles=Array.from({length:620},()=>({y:random(),x:random(),delay:random()*.65,size:random(),spin:random()*Math.PI*2,glyph:glyphs[Math.floor(random()*glyphs.length)]}));
-  const snow=Array.from({length:58},()=>({x:random(),y:random(),r:1+random()*2.1,speed:12+random()*25,drift:random()*Math.PI*2}));
-  let width=0,height=0,raf=0,started=0,elapsed=0,running=false;
-  const resizeTree=()=>{const rect=treeCanvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(!rect.width||!rect.height)return;width=rect.width;height=rect.height;treeCanvas.width=Math.round(width*dpr);treeCanvas.height=Math.round(height*dpr);treeCtx.setTransform(dpr,0,0,dpr,0,0);if(!running)drawTree(elapsed)};
-  const drawTree=time=>{if(!width||!height)return;const c=treeCtx,w=width,h=height,cx=w/2,top=h*.13,treeH=h*.61;c.clearRect(0,0,w,h);const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#101e2b");sky.addColorStop(.58,"#142c35");sky.addColorStop(1,"#182630");c.fillStyle=sky;c.fillRect(0,0,w,h);
-    const glow=c.createRadialGradient(cx,h*.48,2,cx,h*.48,w*.55);glow.addColorStop(0,"rgba(205,164,97,.18)");glow.addColorStop(1,"rgba(205,164,97,0)");c.fillStyle=glow;c.fillRect(0,0,w,h);
-    for(const flake of snow){const fy=(flake.y*h+time*flake.speed)%(h+10)-5,fx=flake.x*w+Math.sin(time*.35+flake.drift)*12;c.globalAlpha=.25+(flake.r/4);c.fillStyle="#e8f1f2";c.beginPath();c.arc(fx,fy,flake.r,0,Math.PI*2);c.fill()}c.globalAlpha=1;
-    const canopy=c.createLinearGradient(cx-w*.38,top,cx+w*.38,top+treeH);canopy.addColorStop(0,"#275b43");canopy.addColorStop(.55,"#174936");canopy.addColorStop(1,"#102f2c");c.fillStyle=canopy;c.beginPath();c.moveTo(cx,top);c.lineTo(cx+w*.39,top+treeH);c.lineTo(cx-w*.39,top+treeH);c.closePath();c.fill();
-    for(let tier=1;tier<6;tier++){const y=top+treeH*tier/6,half=w*.39*tier/6,nextHalf=w*.39*Math.min(1,tier/6+.13);c.fillStyle=tier%2?"rgba(68,128,83,.34)":"rgba(31,91,62,.4)";c.beginPath();c.moveTo(cx-half,y);c.lineTo(cx,y-treeH*.035);c.lineTo(cx+half,y);c.lineTo(cx+nextHalf,y+treeH*.105);c.lineTo(cx-nextHalf,y+treeH*.105);c.closePath();c.fill()}
-    c.textAlign="center";c.textBaseline="middle";for(const p of particles){const q=Math.max(0,Math.min(1,(time-p.delay)/1.25)),ease=q*q*(3-2*q),fontSize=8+p.size*6,half=Math.max(0,w*.385*p.y-fontSize*.55),tx=cx+(p.x-.5)*2*half,ty=top+p.y*treeH,drift=(1-ease)*5,px=tx+Math.sin(time*.7+p.spin)*drift,py=ty+Math.cos(time*.55+p.spin)*drift;c.globalAlpha=.92*ease;c.fillStyle=p.y>.78?"#d7b879":p.size>.86?"#d8e4ae":p.size>.45?"#93c68d":"#559b70";c.font=`${fontSize}px Georgia,serif`;c.fillText(p.glyph,px,py)}c.globalAlpha=1;
-    // A small golden star, glass ornaments, and gifts finish the tree.
-    const reveal=Math.min(1,Math.max(0,(time-1.5)/.9));if(reveal){c.save();c.translate(cx,top-2);c.rotate(Math.sin(time*.6)*.06);c.globalAlpha=reveal;c.fillStyle="#f7d78c";c.shadowColor="#f2c96f";c.shadowBlur=18;const outer=12,inner=5;c.beginPath();c.moveTo(0,-outer);for(let i=1;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?inner:outer;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.restore()}
-    for(const o of [[-.48,.28],[.38,.38],[-.23,.52],[.57,.62],[-.62,.68],[.12,.76]]){const ox=cx+o[0]*w*.38,oy=top+o[1]*treeH,shine=c.createRadialGradient(ox-3,oy-4,1,ox,oy,7);shine.addColorStop(0,"#fff3c5");shine.addColorStop(.35,"#e8bb70");shine.addColorStop(1,"#a44e58");c.fillStyle=shine;c.beginPath();c.arc(ox,oy,5,0,Math.PI*2);c.fill()}
-    c.fillStyle="#704b3a";c.fillRect(cx-5,top+treeH-2,10,h*.08);for(const gift of [[-.23,"#a94b59"],[.18,"#d6b77b"],[.42,"#496e61"]]){const gx=cx+gift[0]*w*.43,gy=top+treeH+h*.09;c.fillStyle=gift[1];c.fillRect(gx-18,gy-13,36,26);c.fillStyle="#f0dcae";c.fillRect(gx-2,gy-13,4,26);c.fillRect(gx-18,gy-2,36,4)}
-  };
-  const frame=now=>{if(!running||!treeDialog.open)return;elapsed=(now-started)/1000;drawTree(elapsed);raf=requestAnimationFrame(frame)};
-  const stopTree=()=>{running=false;if(raf)cancelAnimationFrame(raf);raf=0;elapsed=0};
-  treeOpen.addEventListener("click",()=>{treeDialog.showModal();resizeTree();elapsed=reducedMotion.matches?5:0;started=performance.now()-elapsed*1000;treePause.disabled=reducedMotion.matches;treePause.textContent="Pause animation";treePause.setAttribute("aria-pressed","false");if(reducedMotion.matches)drawTree(elapsed);else{running=true;raf=requestAnimationFrame(frame)}});
-  treeClose.addEventListener("click",()=>treeDialog.close());treeDialog.addEventListener("close",stopTree);treeDialog.addEventListener("cancel",stopTree);
-  treePause.addEventListener("click",()=>{if(reducedMotion.matches)return;if(running){running=false;cancelAnimationFrame(raf);elapsed=(performance.now()-started)/1000;treePause.textContent="Resume animation";treePause.setAttribute("aria-pressed","true")}else{started=performance.now()-elapsed*1000;running=true;treePause.textContent="Pause animation";treePause.setAttribute("aria-pressed","false");raf=requestAnimationFrame(frame)}});
-  addEventListener("resize",resizeTree);
-}
-// stats (auto from start date, local time)
+// The Christmas message is opened as a native, accessible video dialog.
+const christmasDialog=$("#christmas-video-dialog"),christmasVideo=$("#christmas-reach-out");
+let resumeMusicAfterVideo=false;
+$("#christmas-video-open").addEventListener("click",()=>{resumeMusicAfterVideo=!a.paused;if(resumeMusicAfterVideo)a.pause();christmasDialog.showModal();christmasVideo.play().catch(()=>{})});
+$("#christmas-video-close").addEventListener("click",()=>christmasDialog.close());
+const stopChristmasVideo=()=>{christmasVideo.pause();christmasVideo.currentTime=0;if(resumeMusicAfterVideo){resumeMusicAfterVideo=false;a.play().catch(()=>{})}};
+christmasDialog.addEventListener("close",stopChristmasVideo);christmasDialog.addEventListener("cancel",stopChristmasVideo);
+christmasDialog.addEventListener("click",e=>{if(e.target===christmasDialog)christmasDialog.close()});// stats (auto from start date, local time)
 const [y,m,d]=S.startDate.split("-").map(Number),start=new Date(y,m-1,d),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const days=Math.max(0,Math.round((today-start)/864e5));let yrs=today.getFullYear()-y;if(today<new Date(today.getFullYear(),m-1,d))yrs--;yrs=Math.max(0,yrs);
 S.stats.forEach(s=>{const v=s.value==="days"?days.toLocaleString("en-US"):s.value==="years"?yrs:s.value;$("#stats").append(el("div","stat reveal",`<b>${esc(v)}</b><span>${esc(s.label)}</span>`))});

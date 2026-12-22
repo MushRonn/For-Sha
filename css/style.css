@@ -414,21 +414,15 @@ h1,h2{text-wrap:balance}
 }
 .sign{display:table;margin:1.25rem auto 0;padding:.65rem 1.15rem;border:1px solid rgba(255,249,244,.24);border-radius:999px;background:rgba(35,25,30,.58);backdrop-filter:blur(5px);font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.45rem);color:#fffaf5;text-shadow:0 2px 8px rgba(0,0,0,.72);box-shadow:0 8px 28px rgba(24,17,20,.18)}
 .christmas{margin:1rem auto 0;color:var(--cream-50);font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.65rem);text-shadow:0 2px 14px rgba(0,0,0,.8)}
-.tree-open,.tree-pause{border:1px solid rgba(255,249,244,.45);border-radius:999px;padding:.75rem 1.25rem;background:rgba(255,249,244,.12);color:var(--cream-50);font:500 .9rem var(--sans);cursor:pointer;transition:background .2s,transform .2s}
-.tree-open{margin:1.6rem auto 0}
-.tree-open:hover,.tree-pause:hover{background:rgba(255,249,244,.22);transform:translateY(-2px)}
-.tree-dialog{width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100svh - 24px);padding:0;border:1px solid rgba(243,201,212,.42);border-radius:26px;background:transparent;color:var(--cream-50);overflow:auto;box-shadow:0 28px 90px rgba(13,20,27,.5)}
-.tree-dialog::backdrop{background:rgba(16,20,29,.72);backdrop-filter:blur(8px)}
-.tree-panel{position:relative;min-height:100%;padding:clamp(1.4rem,5vw,2.2rem);border-radius:inherit;background:linear-gradient(155deg,#1b2b38 0%,#182831 56%,#26323a 100%);text-align:center}
-.tree-close{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border:1px solid rgba(255,249,244,.22);border-radius:50%;background:rgba(255,249,244,.08);color:var(--cream-50);font-size:1.5rem;cursor:pointer}
-.tree-eyebrow{margin:.2rem 2rem .35rem;color:#e6c98d;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
-.tree-panel h2{margin:0 2rem .4rem;color:var(--cream-50);font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.12}
-#tree-canvas{display:block;width:min(100%,390px);height:clamp(250px,46svh,390px);margin:.35rem auto 0;border-radius:18px}
-.tree-caption{margin:.25rem 0 .9rem;color:var(--cream-100);font-family:var(--serif);font-size:1.15rem;font-style:italic}
-.tree-pause{padding:.55rem 1rem;font-size:.78rem}
-.tree-pause:disabled{opacity:.55;cursor:default}
-.tree-credit{display:block;margin:1rem 0 .1rem;color:rgba(255,249,244,.62);font-size:.68rem}
-.tree-credit cite{font-style:italic}
+.christmas-video-open{margin:1.6rem auto 0;border:1px solid rgba(255,249,244,.45);border-radius:999px;padding:.75rem 1.25rem;background:rgba(255,249,244,.12);color:var(--cream-50);font:500 .9rem var(--sans);cursor:pointer;transition:background .2s,transform .2s}
+.christmas-video-open:hover{background:rgba(255,249,244,.22);transform:translateY(-2px)}
+.christmas-video-dialog{width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100svh - 24px);padding:0;border:1px solid rgba(243,201,212,.42);border-radius:26px;background:transparent;color:var(--cream-50);overflow:auto;box-shadow:0 28px 90px rgba(13,20,27,.5)}
+.christmas-video-dialog::backdrop{background:rgba(16,20,29,.72);backdrop-filter:blur(8px)}
+.christmas-video-panel{position:relative;padding:clamp(1.4rem,5vw,2.2rem);border-radius:inherit;background:linear-gradient(155deg,#1b2b38 0%,#182831 56%,#26323a 100%);text-align:center}
+.christmas-video-close{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border:1px solid rgba(255,249,244,.22);border-radius:50%;background:rgba(255,249,244,.08);color:var(--cream-50);font-size:1.5rem;cursor:pointer}
+.christmas-video-eyebrow{margin:.2rem 2rem .35rem;color:#e6c98d;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.christmas-video-panel h2{margin:0 2rem 1.1rem;color:var(--cream-50);font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.12}
+#christmas-reach-out{display:block;width:100%;max-height:70svh;margin:0 auto;border-radius:16px;background:#080a0e;object-fit:contain}
 .final:after{
   content:"";
   position:absolute;
