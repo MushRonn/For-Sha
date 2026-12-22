@@ -36,7 +36,7 @@ $("blockquote").textContent=S.quote.text;$(".by").textContent=S.quote.by;
 $(".cine h2").textContent=S.cinematic.title;$(".cine p").textContent=S.cinematic.text;
 const cn=$("#cine");cn.prepend(el("video"));bg(cn,S.cinematic);
 const fn=$("#final");fn.prepend(el("video"));bg(fn,S.final);
-$(".final h2").textContent=S.final.text;$(".sign").textContent="Always yours, "+S.yourName;$(".foot").setAttribute("aria-hidden","true");
+$(".final h2").textContent=S.final.text;$(".sign").textContent="Yours truly, "+S.yourName+"\nMerry Christmas";$(".foot").setAttribute("aria-hidden","true");
 // stats (auto from start date, local time)
 const [y,m,d]=S.startDate.split("-").map(Number),start=new Date(y,m-1,d),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const days=Math.max(0,Math.round((today-start)/864e5));let yrs=today.getFullYear()-y;if(today<new Date(today.getFullYear(),m-1,d))yrs--;yrs=Math.max(0,yrs);
