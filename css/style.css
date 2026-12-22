@@ -412,7 +412,8 @@ h1,h2{text-wrap:balance}
   color:var(--pink-200);
   font-size:1.4rem
 }
-.sign{display:table;margin:1.25rem auto 0;padding:.65rem 1.15rem;border:1px solid rgba(255,249,244,.24);border-radius:999px;background:rgba(35,25,30,.58);backdrop-filter:blur(5px);font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.55;white-space:pre-line;color:#fffaf5;text-shadow:0 2px 8px rgba(0,0,0,.72);box-shadow:0 8px 28px rgba(24,17,20,.18)}
+.sign{display:table;margin:1.25rem auto 0;padding:.65rem 1.15rem;border:1px solid rgba(255,249,244,.24);border-radius:999px;background:rgba(35,25,30,.58);backdrop-filter:blur(5px);font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.45rem);color:#fffaf5;text-shadow:0 2px 8px rgba(0,0,0,.72);box-shadow:0 8px 28px rgba(24,17,20,.18)}
+.christmas{margin:1rem auto 0;color:var(--cream-50);font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.65rem);text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .final:after{
   content:"";
   position:absolute;
