@@ -13,13 +13,13 @@ window.SITE = {
     ]
   },
   timeline: [
-    { date: "08 - 15 - 22", title: "Bestfriend moments?", text: "Remember this? HAHAHAHA sorry. Pero lam ko malungkot ka dyan at that time kaya ko sinend yan, masaya akong naging kaibigan mo ko:)", photo: "assets/images/timeline/friend.jpg" },
-    { date: "ARFGH NAKALIMUTAN KOOO", title: "I MISS THIS!", text: "Nilalaro natin to non tapos ako nagpapabebe lang AHAHAHAHHA sorry, kung mas pabebe pa ko sayo non.", photo: "assets/images/timeline/pet.jpg" },
-    { date: "07 - 08 - 22", title: "Remember this?", text: "Ang sabi ko gagawan ko to ng voice over na sinasabi yung \"Ma'am yes ma'am\" kaso di ko ginawa, Im sorry.", video: "assets/images/timeline/date.mp4" },
-    { date: "Season 28", title: "First MG with you", text: "Thank you kase kahit malag ka, di ako ganon kagaling maglaro, nakikipaglaro and grind kaparin sa ml with me. Na appreciate ko lahat:)", photo: "assets/images/timeline/ml.jpg" },
-    { date: "NAKALIMUTAN KO KELAN TOO", title: "VICTORY DANCE", text: "AHHAHAHAHAHA natapos ata natin Obby dito non tapos nagsasayaw-sayaw tayo sa music. Sorry lam ko pabigat ako sa mga obbies, pero thank you for still playing with me<3", photo: "assets/images/timeline/roblox.mp4" },
-    { date: "04 - 17 - 23", title: "I LOVE THIS SO MUCH", text: "HAHAHAH I reallyyy reaalllyy love this, I love ur hand, I love everything about u, and I love you.", photo: "assets/images/timeline/Ily.jpg" },
-    { date: "01 - 07 - 23", title: "An unforgettable moment for me", text: "Dito, inipon ko lakas ng loob ko para i ask ka para ligawan HAHAHAHHAHAH anlala ko sir, sorry pow", photo: "assets/images/timeline/unforgettable.jpg" }
+    { date: "08 - 15 - 22", title: "A little moment of friendship", text: "Do you remember this? I sent it because I knew you were feeling down. It means so much to me that I got to be your friend, and I still smile when I think about it.", photo: "assets/images/timeline/friend.jpg" },
+    { date: "I can't remember when", title: "I miss this", text: "I miss playing this with you. I remember acting all cute and silly while we played. I hope it made you smile, because those little moments still make me smile too.", photo: "assets/images/timeline/pet.jpg" },
+    { date: "07 - 08 - 22", title: "Remember this?", text: "I promised to make a voice-over saying, \"Ma'am, yes ma'am,\" but I never did. I'm sorry—I still laugh when I remember that promise.", video: "assets/images/timeline/date.mp4" },
+    { date: "Season 28", title: "Our first MG game together", text: "Thank you for playing Mobile Legends with me, even when the lag was awful and I wasn't very good. I appreciated every match and every bit of time we spent grinding together.", photo: "assets/images/timeline/ml.jpg" },
+    { date: "I can't remember when", title: "Our victory dance", text: "I think we had just finished that obby and started dancing to the music. I know I was a bit of a burden on those obstacle courses, but thank you for sticking with me and making even the silly moments fun.", photo: "assets/images/timeline/roblox.mp4" },
+    { date: "04 - 17 - 23", title: "I love this memory", text: "I really love this picture. I love your hand, and all the little things that make you who you are. I love you.", photo: "assets/images/timeline/Ily.jpg" },
+    { date: "01 - 07 - 23", title: "The moment I found the courage", text: "This was when I finally worked up the courage to ask if I could court you. I was so nervous, and looking back, I still laugh at how dramatic I was—but I'm so glad I asked.", photo: "assets/images/timeline/unforgettable.jpg" }
   ],
   // size: "big" (2x2), "wide" (2x1), "tall" (1x2), "sm" (1x1)
   gallery: [
