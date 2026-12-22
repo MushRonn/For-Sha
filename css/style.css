@@ -416,6 +416,9 @@ h1,h2{text-wrap:balance}
 .christmas{margin:1rem auto 0;color:var(--cream-50);font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.65rem);text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .christmas-video-open{margin:1.6rem auto 0;border:1px solid rgba(255,249,244,.45);border-radius:999px;padding:.75rem 1.25rem;background:rgba(255,249,244,.12);color:var(--cream-50);font:500 .9rem var(--sans);cursor:pointer;transition:background .2s,transform .2s}
 .christmas-video-open:hover{background:rgba(255,249,244,.22);transform:translateY(-2px)}
+.back-to-top{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(255,249,244,.6);border-radius:50%;background:rgba(59,47,54,.82);color:var(--cream-50);font-size:1.5rem;line-height:1;text-decoration:none;box-shadow:0 8px 22px rgba(43,35,41,.24);backdrop-filter:blur(8px);transition:transform .2s,background .2s}
+.back-to-top:hover{transform:translateY(-3px);background:var(--rose-500)}
+.back-to-top[hidden]{display:none}
 .christmas-video-dialog{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100svh - 24px);padding:0;border:1px solid rgba(243,201,212,.42);border-radius:26px;background:transparent;color:var(--cream-50);overflow:auto;box-shadow:0 28px 90px rgba(13,20,27,.5)}
 .christmas-video-dialog::backdrop{background:rgba(16,20,29,.72);backdrop-filter:blur(8px)}
 .christmas-video-panel{position:relative;padding:clamp(1.4rem,5vw,2.2rem);border-radius:inherit;background:linear-gradient(155deg,#1b2b38 0%,#182831 56%,#26323a 100%);text-align:center}

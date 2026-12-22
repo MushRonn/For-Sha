@@ -54,6 +54,8 @@ drift($("#petals"),14,"❀");drift($("#hearts"),12,"♥");
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+const backToTop=$("#back-to-top"),updateBackToTop=()=>{backToTop.hidden=scrollY<500};
+addEventListener("scroll",updateBackToTop,{passive:true});updateBackToTop();
 // music player
 const p=$("#player"),a=$("#aud"),btn=$(".play-toggle",p),loopBtn=$(".loop-toggle",p),muteBtn=$(".mute-toggle",p),seek=$(".seek",p),current=$(".current",p),duration=$(".duration",p),M=S.music;let ok=true;
 $("b",p).textContent=M.title;$("small",p).textContent=M.artist;if(M.art)$(".disc",p).style.backgroundImage=`url("${M.art}")`;a.src=M.file;
