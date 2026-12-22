@@ -35,6 +35,6 @@ window.SITE = {
     { value: "years", label: "years & counting" },      // "years" = automatic
     { value: "∞",    label: "reasons I choose you" }
   ],
-  final: { image: "assets/images/final/final-background.jpg", video: "", text: "And every day since, I still choose you." },
+  final: { image: "assets/images/final/final.jpg", video: "", text: "And every day since, I still choose you." },
   music: { file: "assets/audio/audio.mp3", title: "Kasama Kita", artist: "Toneejay", art: "assets/images/music/kasama-kita.jpg" }
 };
