@@ -8,8 +8,8 @@ window.SITE = {
     heading: "To my favorite person,",
     photo: "assets/images/letter/sha.jpg",
     paragraphs: [
-      "HELLO, SHA! Merry Christmas!!",
-      "I know na parang hindi maganda mag reach out, pero hindi ko na talaga kaya e. Pasensya kana. Alam kong may mga ayaw kana tandaan sa ginawa kong 'to kaya sorry na agad:)"
+      "Hello, Sha. Merry Christmas!",
+      "Alam kong baka hindi magandang idea ang mag-reach out, at pasensya na kung may maaalala kang masakit. Hindi ko na talaga napigilang bumati. Sorry sa mga nagawa ko—alam kong may mga bagay kang mas gustong kalimutan. Hindi mo kailangang mag-reply; gusto ko lang mag-sorry at batiin ka ng Merry Christmas."
     ]
   },
   timeline: [
@@ -23,23 +23,23 @@ window.SITE = {
   ],
   // size: "big" (2x2), "wide" (2x1), "tall" (1x2), "sm" (1x1)
   gallery: [
-    { src: "assets/images/gallery/pic1.jpg", size: "wide", caption: "" },
+    { src: "assets/images/gallery/pic1.jpg", size: "wide", caption: "Di ko na talaga dapat ia-add to, sorry." },
     { src: "assets/images/gallery/pic2.jpg", size: "sm", caption: "" },
     { src: "assets/images/gallery/pic3.jpg", size: "sm", caption: "" },
-    { src: "assets/images/gallery/pic4.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic4.jpg", size: "sm", caption: "Thank you sooo muchh:)" },
     { src: "assets/images/gallery/pic5.jpg", size: "sm", caption: "" },
     { src: "assets/images/gallery/pic6.jpg", size: "sm", caption: "" },
-    { src: "assets/images/gallery/pic7.jpg", size: "wide", caption: "" },
-    { src: "assets/images/gallery/pic8.jpg", size: "sm", caption: "" },
+    { src: "assets/images/gallery/pic7.jpg", size: "wide", caption: "I miss valentines with you." },
+    { src: "assets/images/gallery/pic8.jpg", size: "sm", caption: "cutiee" },
     { src: "assets/images/gallery/pic9.jpg", size: "sm", caption: "" },
     { src: "assets/images/gallery/pic10.jpg", size: "sm", caption: "" },
     { src: "assets/images/gallery/pic11.jpg", size: "sm", caption: "" },
     { src: "assets/images/gallery/pic12.jpg", size: "sm", caption: "" },
-    { src: "assets/images/gallery/vid1.mp4", size: "sm", caption: "" },
-    { src: "assets/images/gallery/vid2.mp4", size: "sm", caption: "" },
-    { src: "assets/images/gallery/vid3.mp4", size: "wide", caption: "" },
-    { src: "assets/images/gallery/vid4.mp4", size: "sm", caption: "" },
-    { src: "assets/images/gallery/vid5.mp4", size: "sm", caption: "" },
+    { src: "assets/images/gallery/vid1.mp4", size: "sm", caption: "YAAAYYY" },
+    { src: "assets/images/gallery/vid2.mp4", size: "sm", caption: "WWOOOAAHHH" },
+    { src: "assets/images/gallery/vid3.mp4", size: "wide", caption: "I really love ur brown eyes." },
+    { src: "assets/images/gallery/vid4.mp4", size: "sm", caption: ":)" },
+    { src: "assets/images/gallery/vid5.mp4", size: "sm", caption: "HAHAHAHHAH ANLALA ANO TO" },
     { src: "assets/images/gallery/vid6.mp4", size: "sm", caption: "" },
     { src: "assets/images/gallery/vid7.mp4", size: "sm", caption: "" },
     { src: "assets/images/gallery/vid8.mp4", size: "wide", caption: "" },
